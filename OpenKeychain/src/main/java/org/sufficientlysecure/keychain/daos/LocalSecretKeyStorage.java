@@ -73,11 +73,14 @@ public class LocalSecretKeyStorage {
     byte[] readSecretKey(long masterKeyId) throws IOException {
         File publicKeyFile = getSecretKeyFile(masterKeyId);
 
+        FileInputStream fileInputStream = null;
         try {
-            FileInputStream fileInputStream = new FileInputStream(publicKeyFile);
+            fileInputStream = new FileInputStream(publicKeyFile);
             return readIntoByteArray(fileInputStream);
         } catch (FileNotFoundException e) {
             return null;
+        } finally {
+            Util.closeQuietly(fileInputStream);
         }
     }
 

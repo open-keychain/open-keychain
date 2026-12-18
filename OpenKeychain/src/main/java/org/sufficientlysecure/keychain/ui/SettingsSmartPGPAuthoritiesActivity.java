@@ -91,9 +91,9 @@ public class SettingsSmartPGPAuthoritiesActivity extends BaseActivity {
             ks.load(null, null);
 
             if (kf.exists()) {
-                final FileInputStream fis = new FileInputStream(kf);
-                ks.load(fis, null);
-                fis.close();
+                try (FileInputStream fis = new FileInputStream(kf)) {
+                    ks.load(fis, null);
+                }
             }
 
             return ks;
@@ -110,10 +110,10 @@ public class SettingsSmartPGPAuthoritiesActivity extends BaseActivity {
                 kf.delete();
             }
 
-            final FileOutputStream fos = new FileOutputStream(kf);
-            ks.store(fos, null);
-            fos.flush();
-            fos.close();
+            try (FileOutputStream fos = new FileOutputStream(kf)) {
+                ks.store(fos, null);
+                fos.flush();
+            }
         } catch (Exception e) {
         }
     }
