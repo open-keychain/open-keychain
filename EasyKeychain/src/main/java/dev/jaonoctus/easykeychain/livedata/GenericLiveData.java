@@ -32,6 +32,10 @@ public class GenericLiveData<T> extends AsyncTaskLiveData<T> {
         this.minLoadTime = minLoadTime;
     }
 
+    public void reload() {
+        updateDataInBackground();
+    }
+
     @Override
     protected T asyncLoadData() {
         long startTime = SystemClock.elapsedRealtime();
