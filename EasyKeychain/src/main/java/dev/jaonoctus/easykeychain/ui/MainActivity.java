@@ -133,7 +133,7 @@ public class MainActivity extends BaseSecurityTokenActivity implements FabContai
                 })
                 .withSelectedItem(-1)
                 .withSavedInstance(savedInstanceState)
-                .build();
+                .buildForFragment();
 
         // if this is the first time show first time activity
         Preferences prefs = Preferences.getPreferences(this);
