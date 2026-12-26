@@ -217,10 +217,9 @@ public abstract class ChipsInput<T extends FilterableItem> extends ScrollViewMax
             chipsListener.onTextChanged(text);
         }
 
-        mDropdownListView.getRecyclerView().scrollToPosition(0);
-
         // show filterable list
         if (mDropdownListView != null) {
+            mDropdownListView.getRecyclerView().scrollToPosition(0);
             if (text.length() > 0) {
                 filterDropdownList(text);
             } else {

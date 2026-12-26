@@ -58,6 +58,9 @@ import timber.log.Timber;
 public class ImportKeysActivity extends BaseActivity implements ImportKeysListener {
 
     public static final String ACTION_IMPORT_KEY = Constants.IMPORT_KEY;
+    // imports EXTRA_KEY_BYTES like ACTION_IMPORT_KEY, but returns the result to the caller
+    public static final String ACTION_IMPORT_KEY_AND_RETURN = Constants.INTENT_PREFIX
+            + "IMPORT_KEY_AND_RETURN";
     public static final String ACTION_IMPORT_KEY_FROM_KEYSERVER = Constants.IMPORT_KEY_FROM_KEYSERVER;
     public static final String ACTION_IMPORT_KEY_FROM_FACEBOOK
             = Constants.INTENT_PREFIX + "IMPORT_KEY_FROM_FACEBOOK";
@@ -77,7 +80,7 @@ public class ImportKeysActivity extends BaseActivity implements ImportKeysListen
             + "IMPORT_KEY_FROM_CLIPBOARD";
     public static final String EXTRA_RESULT = "result";
 
-    // only used by ACTION_IMPORT_KEY
+    // only used by ACTION_IMPORT_KEY and ACTION_IMPORT_KEY_AND_RETURN
     public static final String EXTRA_KEY_BYTES = Constants.IMPORT_EXTRA_KEY_EXTRA_KEY_BYTES;
 
     // only used by ACTION_IMPORT_KEY_FROM_KEYSERVER
@@ -155,7 +158,8 @@ public class ImportKeysActivity extends BaseActivity implements ImportKeysListen
         }
 
         switch (action) {
-            case ACTION_IMPORT_KEY: {
+            case ACTION_IMPORT_KEY:
+            case ACTION_IMPORT_KEY_AND_RETURN: {
                 if (dataUri != null) {
                     // action: directly load data
                     startListFragment(null, dataUri, null, null);
@@ -423,6 +427,12 @@ public class ImportKeysActivity extends BaseActivity implements ImportKeysListen
 
             // User has successfully imported a key, hide first time dialog
             Preferences.getPreferences(this).setFirstTime(false);
+
+            if (ACTION_IMPORT_KEY_AND_RETURN.equals(intentAction)) {
+                setResult(Activity.RESULT_OK, new Intent().putExtra(ImportKeyResult.EXTRA_RESULT, result));
+                finish();
+                return;
+            }
 
             // Close activities opened for importing keys and go to the list of keys
             Intent intent = new Intent(this, MainActivity.class);

@@ -43,6 +43,10 @@ public class PgpHelper {
     public static final Pattern PGP_PUBLIC_KEY = Pattern.compile(
             ".*?(-----BEGIN PGP PUBLIC KEY BLOCK-----.*?-----END PGP PUBLIC KEY BLOCK-----).*",
             Pattern.DOTALL);
+    /** A block without its end marker still counts, so that a key cut short is reported instead of ignored. */
+    private static final Pattern PGP_KEY_BLOCK = Pattern.compile(
+            "-----BEGIN PGP (PUBLIC|PRIVATE) KEY BLOCK-----.*?(?:-----END PGP \\1 KEY BLOCK-----|\\z)",
+            Pattern.DOTALL);
     private static final Pattern KEYDATA_START_PATTERN = Pattern.compile("\\s(m[A-Q])");
 
     /**
@@ -123,6 +127,30 @@ public class PgpHelper {
 
         // Log.dEscaped(Constants.TAG, "input fixed: " + text);
         return text;
+    }
+
+    /**
+     * Returns all armored key blocks in the input, public or private, without the text around them, or
+     * null if there are none. The key data is not checked, that is up to the import.
+     */
+    @Nullable
+    public static String getArmoredKeyBlocks(@NonNull CharSequence input) {
+        StringBuilder keyBlocks = new StringBuilder();
+
+        Matcher matcher = PGP_KEY_BLOCK.matcher(input);
+        while (matcher.find()) {
+            String block = fixPgpMessage(matcher.group()).replaceAll("(?m)^[ \\t]+", "");
+            if (block.indexOf('\n') < 0 && "PUBLIC".equals(matcher.group(1))) {
+                // all line breaks were lost on the way, try to restore them
+                String reformatted = reformatPgpPublicKeyBlock(block);
+                if (reformatted != null) {
+                    block = reformatted;
+                }
+            }
+            keyBlocks.append(block).append('\n');
+        }
+
+        return keyBlocks.length() == 0 ? null : keyBlocks.toString();
     }
 
     @Nullable

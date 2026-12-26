@@ -95,4 +95,59 @@ public class PgpHelperTest {
         assertNotNull(reformattedKey);
         UncachedKeyRing.decodeFromData(reformattedKey.getBytes());
     }
+
+    @Test
+    public void getArmoredKeyBlocks_newPacketFormat() throws Exception {
+        assertImportable("/test-keys/mailvelope_07_no_key_flags.asc", 1);
+    }
+
+    @Test
+    public void getArmoredKeyBlocks_privateKey() throws Exception {
+        assertImportable("/test-keys/cv25519-key.sec.asc", 1);
+    }
+
+    @Test
+    public void getArmoredKeyBlocks_severalBlocksWithTextAround() throws Exception {
+        String keys = "Hi, my keys:\r\n  " + INPUT_KEY_BLOCK_ONE_OCTET_LENGTH.replace("\n", "\r\n  ")
+                + "and\r\n" + readResource("/test-keys/mailvelope_07_no_key_flags.asc") + "\nBye";
+        assertEquals(2, countKeys(PgpHelper.getArmoredKeyBlocks(keys)));
+    }
+
+    @Test
+    public void getArmoredKeyBlocks_lostLineBreaks() throws Exception {
+        assertEquals(1, countKeys(PgpHelper.getArmoredKeyBlocks(INPUT_KEY_BLOCK_TWO_OCTET_LENGTH)));
+    }
+
+    @Test
+    public void getArmoredKeyBlocks_missingEndIsStillFound() {
+        assertNotNull(PgpHelper.getArmoredKeyBlocks("-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nmFIE"));
+    }
+
+    @Test
+    public void getArmoredKeyBlocks_otherText() {
+        assertEquals(null, PgpHelper.getArmoredKeyBlocks("alice@example.com"));
+        assertEquals(null, PgpHelper.getArmoredKeyBlocks(
+                "-----BEGIN PGP MESSAGE-----\n\nabcd\n-----END PGP MESSAGE-----"));
+    }
+
+    private void assertImportable(String resource, int expectedKeys) throws Exception {
+        assertEquals(expectedKeys, countKeys(PgpHelper.getArmoredKeyBlocks(readResource(resource))));
+    }
+
+    private String readResource(String name) throws Exception {
+        try (java.util.Scanner scanner = new java.util.Scanner(getClass().getResourceAsStream(name), "UTF-8")) {
+            return scanner.useDelimiter("\\A").next();
+        }
+    }
+
+    private int countKeys(String keyBlocks) throws Exception {
+        IteratorWithIOThrow<UncachedKeyRing> it =
+                UncachedKeyRing.fromStream(new ByteArrayInputStream(keyBlocks.getBytes()));
+        int count = 0;
+        while (it.hasNext()) {
+            it.next();
+            count++;
+        }
+        return count;
+    }
 }

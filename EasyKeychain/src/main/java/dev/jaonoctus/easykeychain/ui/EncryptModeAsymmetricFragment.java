@@ -25,7 +25,9 @@ import java.util.List;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProviders;
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -40,6 +42,7 @@ import dev.jaonoctus.easykeychain.R;
 import dev.jaonoctus.easykeychain.daos.KeyRepository;
 import dev.jaonoctus.easykeychain.livedata.GenericLiveData;
 import dev.jaonoctus.easykeychain.model.UnifiedKeyInfo;
+import dev.jaonoctus.easykeychain.operations.results.ImportKeyResult;
 import dev.jaonoctus.easykeychain.ui.chips.EncryptRecipientChipsInput;
 import dev.jaonoctus.easykeychain.ui.chips.EncryptRecipientChipsInput.EncryptRecipientChip;
 import dev.jaonoctus.easykeychain.ui.widget.KeySpinner;
@@ -49,6 +52,8 @@ import dev.jaonoctus.easykeychain.util.Passphrase;
 public class EncryptModeAsymmetricFragment extends EncryptModeFragment {
     public static final String ARG_SINGATURE_KEY_ID = "signature_key_id";
     public static final String ARG_ENCRYPTION_KEY_IDS = "encryption_key_ids";
+
+    private static final int REQUEST_CODE_IMPORT_RECIPIENT = 0x00007013;
 
     KeyRepository keyRepository;
 
@@ -112,8 +117,37 @@ public class EncryptModeAsymmetricFragment extends EncryptModeFragment {
                 }
             }
         });
+        mEncryptKeyView.setOnKeyBlockEnteredListener(this::importRecipient);
 
         return view;
+    }
+
+    private void importRecipient(String keyBlocks) {
+        if (!isAdded()) {
+            return;
+        }
+        Intent intent = new Intent(requireContext(), ImportKeysActivity.class);
+        intent.setAction(ImportKeysActivity.ACTION_IMPORT_KEY_AND_RETURN);
+        intent.putExtra(ImportKeysActivity.EXTRA_KEY_BYTES, keyBlocks.getBytes());
+        startActivityForResult(intent, REQUEST_CODE_IMPORT_RECIPIENT);
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        if (requestCode != REQUEST_CODE_IMPORT_RECIPIENT) {
+            super.onActivityResult(requestCode, resultCode, data);
+            return;
+        }
+        if (resultCode != Activity.RESULT_OK || data == null) {
+            return;
+        }
+
+        ImportKeyResult result = data.getParcelableExtra(ImportKeyResult.EXTRA_RESULT);
+        result.createNotify(requireActivity()).show();
+
+        mEncryptKeyView.setPreSelectedKeyIds(result.getImportedMasterKeyIds());
+        EncryptModeViewModel viewModel = ViewModelProviders.of(this).get(EncryptModeViewModel.class);
+        viewModel.getEncryptRecipientLiveData(requireContext()).reload();
     }
 
     @Override
@@ -144,7 +178,7 @@ public class EncryptModeAsymmetricFragment extends EncryptModeFragment {
 
     public static class EncryptModeViewModel extends ViewModel {
         private LiveData<List<UnifiedKeyInfo>> signKeyLiveData;
-        private LiveData<List<EncryptRecipientChip>> encryptRecipientLiveData;
+        private GenericLiveData<List<EncryptRecipientChip>> encryptRecipientLiveData;
 
         LiveData<List<UnifiedKeyInfo>> getSignKeyLiveData(Context context) {
             if (signKeyLiveData == null) {
@@ -156,7 +190,7 @@ public class EncryptModeAsymmetricFragment extends EncryptModeFragment {
             return signKeyLiveData;
         }
 
-        LiveData<List<EncryptRecipientChip>> getEncryptRecipientLiveData(Context context) {
+        GenericLiveData<List<EncryptRecipientChip>> getEncryptRecipientLiveData(Context context) {
             if (encryptRecipientLiveData == null) {
                 encryptRecipientLiveData = new GenericLiveData<>(context, () -> {
                     KeyRepository keyRepository = KeyRepository.create(context);
