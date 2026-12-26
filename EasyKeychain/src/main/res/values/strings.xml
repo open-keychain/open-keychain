@@ -545,6 +545,7 @@
     <string name="key_list_fab_qr_code">"Scan QR Code"</string>
     <string name="key_list_fab_search">"Key Search"</string>
     <string name="key_list_fab_import">"Import from File"</string>
+    <string name="key_list_fab_clipboard">"Import from Clipboard"</string>
 
     <string name="key_list_dummy_title">"You don't have any keys yet!"</string>
     <string name="key_list_dummy_subtitle">"Click here to create or import one."</string>
@@ -1572,6 +1573,7 @@
 
     <string name="snack_keylist_clipboard_title">Found key data in clipboard!</string>
     <string name="snack_keylist_clipboard_action">View</string>
+    <string name="snack_keylist_clipboard_message_title">Found PGP message in clipboard!</string>
 
     <string name="notify_channel_permission">Permission requests</string>
     <string name="notify_channel_passcache">Passphrase cache</string>

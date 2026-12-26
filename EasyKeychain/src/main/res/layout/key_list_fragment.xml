@@ -135,6 +135,16 @@
                 fab:fab_size="mini"
                 fab:fab_title="@string/key_list_fab_import" />
 
+            <com.getbase.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_add_clipboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                fab:fab_colorNormal="?attr/colorPrimary"
+                fab:fab_colorPressed="?attr/colorPrimaryDark"
+                fab:fab_icon="@drawable/ic_content_paste_white_24dp"
+                fab:fab_size="mini"
+                fab:fab_title="@string/key_list_fab_clipboard" />
+
         </com.getbase.floatingactionbutton.FloatingActionsMenu>
     </RelativeLayout>
 

@@ -24,10 +24,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -36,13 +36,13 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import dev.jaonoctus.easykeychain.R;
-import dev.jaonoctus.easykeychain.compatibility.ClipboardReflection;
 import dev.jaonoctus.easykeychain.keyimport.processing.BytesLoaderState;
 import dev.jaonoctus.easykeychain.keyimport.processing.ImportKeysListener;
-import dev.jaonoctus.easykeychain.pgp.PgpHelper;
+import dev.jaonoctus.easykeychain.ui.util.ClipboardChecker;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
 import dev.jaonoctus.easykeychain.ui.util.Notify.Style;
 import dev.jaonoctus.easykeychain.ui.util.PermissionsUtil;
+import dev.jaonoctus.easykeychain.ui.util.WindowFocusObserver;
 import dev.jaonoctus.easykeychain.util.FileHelper;
 import timber.log.Timber;
 
@@ -50,6 +50,8 @@ public class ImportKeysFileFragment extends Fragment {
 
     private Activity mActivity;
     private ImportKeysListener mCallback;
+
+    private final ClipboardChecker clipboardChecker = new ClipboardChecker();
 
     private Uri mCurrentUri;
 
@@ -65,6 +67,13 @@ public class ImportKeysFileFragment extends Fragment {
 
         frag.setArguments(args);
         return frag;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        WindowFocusObserver.observe(this, this::checkClipboardForKeys);
     }
 
     @Override
@@ -112,19 +121,37 @@ public class ImportKeysFileFragment extends Fragment {
     }
 
     private void importFromClipboard() {
-        CharSequence clipboardText = ClipboardReflection.getClipboardText(getActivity());
-        if (TextUtils.isEmpty(clipboardText)) {
-            Notify.create(mActivity, R.string.error_clipboard_empty, Style.ERROR).show();
+        String keyBlocks = ClipboardChecker.getKeyBlocksOrNotify(mActivity);
+        if (keyBlocks != null) {
+            loadKeyBlocks(keyBlocks);
+        }
+    }
+
+    private void loadKeyBlocks(String keyBlocks) {
+        mCallback.loadKeys(new BytesLoaderState(keyBlocks.getBytes(), null));
+    }
+
+    private void checkClipboardForKeys() {
+        String clipboardText = clipboardChecker.getNewClipboardText(mActivity);
+        if (clipboardText == null) {
             return;
         }
 
-        String keyText = PgpHelper.getPgpPublicKeyContent(clipboardText);
-        if (keyText == null) {
-            Notify.create(mActivity, R.string.error_clipboard_bad, Style.ERROR).show();
-            return;
-        }
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... voids) {
+                return ClipboardChecker.getReadableKeyBlocks(clipboardText);
+            }
 
-        mCallback.loadKeys(new BytesLoaderState(keyText.getBytes(), null));
+            @Override
+            protected void onPostExecute(String keyBlocks) {
+                if (keyBlocks != null && isAdded()) {
+                    Notify.create(mActivity, R.string.snack_keylist_clipboard_title, Notify.LENGTH_INDEFINITE,
+                            Style.OK, () -> loadKeyBlocks(keyBlocks),
+                            R.string.snack_keylist_clipboard_action).show();
+                }
+            }
+        }.execute();
     }
 
     @Override

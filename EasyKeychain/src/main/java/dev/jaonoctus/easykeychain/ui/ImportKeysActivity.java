@@ -30,7 +30,6 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import android.text.TextUtils;
 
 import dev.jaonoctus.easykeychain.Constants;
 import dev.jaonoctus.easykeychain.R;
@@ -44,13 +43,11 @@ import dev.jaonoctus.easykeychain.keyimport.processing.ImportKeysOperationCallba
 import dev.jaonoctus.easykeychain.keyimport.processing.LoaderState;
 import dev.jaonoctus.easykeychain.operations.ImportOperation;
 import dev.jaonoctus.easykeychain.operations.results.ImportKeyResult;
-import dev.jaonoctus.easykeychain.pgp.PgpHelper;
 import dev.jaonoctus.easykeychain.service.ImportKeyringParcel;
 import dev.jaonoctus.easykeychain.ui.base.BaseActivity;
 import dev.jaonoctus.easykeychain.ui.base.CryptoOperationHelper;
 import dev.jaonoctus.easykeychain.ui.util.KeyFormattingUtils;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
-import dev.jaonoctus.easykeychain.ui.util.Notify.Style;
 import dev.jaonoctus.easykeychain.util.ParcelableFileCache;
 import dev.jaonoctus.easykeychain.util.Preferences;
 import timber.log.Timber;
@@ -80,7 +77,7 @@ public class ImportKeysActivity extends BaseActivity implements ImportKeysListen
             + "IMPORT_KEY_FROM_CLIPBOARD";
     public static final String EXTRA_RESULT = "result";
 
-    // only used by ACTION_IMPORT_KEY and ACTION_IMPORT_KEY_AND_RETURN
+    // only used by ACTION_IMPORT_KEY, ACTION_IMPORT_KEY_AND_RETURN and ACTION_IMPORT_KEY_FROM_CLIPBOARD
     public static final String EXTRA_KEY_BYTES = Constants.IMPORT_EXTRA_KEY_EXTRA_KEY_BYTES;
 
     // only used by ACTION_IMPORT_KEY_FROM_KEYSERVER
@@ -272,7 +269,8 @@ public class ImportKeysActivity extends BaseActivity implements ImportKeysListen
                 break;
             }
             case ACTION_IMPORT_KEY_FROM_CLIPBOARD: {
-                startListFragmentFromClipboard();
+                // the caller reads the clipboard, since this window does not have focus yet
+                startListFragment(extras.getByteArray(EXTRA_KEY_BYTES), null, null, null);
                 break;
             }
             default: {
@@ -281,22 +279,6 @@ public class ImportKeysActivity extends BaseActivity implements ImportKeysListen
                 break;
             }
         }
-    }
-
-    private void startListFragmentFromClipboard() {
-        CharSequence clipboardText = ClipboardReflection.getClipboardText(this);
-        if (TextUtils.isEmpty(clipboardText)) {
-            Notify.create(this, R.string.error_clipboard_empty, Style.ERROR).show();
-            return;
-        }
-
-        String keyText = PgpHelper.getPgpPublicKeyContent(clipboardText);
-        if (keyText == null) {
-            Notify.create(this, R.string.error_clipboard_bad, Style.ERROR).show();
-            return;
-        }
-
-        startListFragment(keyText.getBytes(), null, null, null);
     }
 
     /**

@@ -72,6 +72,7 @@ import dev.jaonoctus.easykeychain.ui.adapter.SpacesItemDecoration;
 import dev.jaonoctus.easykeychain.ui.base.CachingCryptoOperationFragment;
 import dev.jaonoctus.easykeychain.ui.dialog.DeleteFileDialogFragment;
 import dev.jaonoctus.easykeychain.ui.util.FormattingUtils;
+import dev.jaonoctus.easykeychain.ui.util.ClipboardChecker;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
 import dev.jaonoctus.easykeychain.ui.util.Notify.ActionListener;
 import dev.jaonoctus.easykeychain.ui.util.Notify.Style;
@@ -543,6 +544,7 @@ public class EncryptFilesFragment
                             new String[] { "text/plain" },
                             new ClipData.Item(mOutputUris.get(0))
                     );
+                    ClipboardChecker.markAsOwn(clip);
                     clipMan.setPrimaryClip(clip);
                     result.createNotify(activity).show();
                     break;

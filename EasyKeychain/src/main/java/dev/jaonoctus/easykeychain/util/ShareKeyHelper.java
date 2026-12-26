@@ -43,6 +43,7 @@ import dev.jaonoctus.easykeychain.pgp.SshPublicKey;
 import dev.jaonoctus.easykeychain.pgp.exception.PgpGeneralException;
 import dev.jaonoctus.easykeychain.provider.TemporaryFileProvider;
 import dev.jaonoctus.easykeychain.ui.util.KeyFormattingUtils;
+import dev.jaonoctus.easykeychain.ui.util.ClipboardChecker;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
 import timber.log.Timber;
 
@@ -120,6 +121,7 @@ public class ShareKeyHelper {
         }
 
         ClipData clip = ClipData.newPlainText(Constants.CLIPBOARD_LABEL, content);
+        ClipboardChecker.markAsOwn(clip);
         clipMan.setPrimaryClip(clip);
 
         Notify.create(activity, R.string.key_copied_to_clipboard, Notify.Style.OK).show();

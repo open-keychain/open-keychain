@@ -49,6 +49,7 @@ import dev.jaonoctus.easykeychain.pgp.PgpSignEncryptData;
 import dev.jaonoctus.easykeychain.pgp.SignEncryptParcel;
 import dev.jaonoctus.easykeychain.service.input.CryptoInputParcel;
 import dev.jaonoctus.easykeychain.ui.base.CachingCryptoOperationFragment;
+import dev.jaonoctus.easykeychain.ui.util.ClipboardChecker;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
 import dev.jaonoctus.easykeychain.ui.util.Notify.ActionListener;
 import dev.jaonoctus.easykeychain.ui.util.Notify.Style;
@@ -357,6 +358,7 @@ public class EncryptTextFragment
         }
 
         ClipData clip = ClipData.newPlainText(Constants.CLIPBOARD_LABEL, getResultText(result.getResultBytes()));
+        ClipboardChecker.markAsOwn(clip);
         clipMan.setPrimaryClip(clip);
         result.createNotify(activity).show();
     }
@@ -367,8 +369,10 @@ public class EncryptTextFragment
     private String getResultText(byte[] resultBytes) {
         String text = new String(resultBytes);
         if (mObfuscateMarkers) {
-            return PgpMarkerObfuscator.obfuscate(text);
+            text = PgpMarkerObfuscator.obfuscate(text);
         }
+        // the share sheet has a copy button as well
+        ClipboardChecker.rememberOwnText(text);
         return text;
     }
 

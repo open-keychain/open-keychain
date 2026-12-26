@@ -23,6 +23,7 @@ import java.util.List;
 
 import android.animation.ObjectAnimator;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -54,7 +55,6 @@ import eu.davidea.flexibleadapter.SelectableAdapter.Mode;
 import dev.jaonoctus.easykeychain.Constants;
 import dev.jaonoctus.easykeychain.KeychainDatabase;
 import dev.jaonoctus.easykeychain.R;
-import dev.jaonoctus.easykeychain.compatibility.ClipboardReflection;
 import dev.jaonoctus.easykeychain.daos.DatabaseNotifyManager;
 import dev.jaonoctus.easykeychain.daos.KeyRepository;
 import dev.jaonoctus.easykeychain.keysync.KeyserverSyncManager;
@@ -75,8 +75,10 @@ import dev.jaonoctus.easykeychain.ui.base.CryptoOperationHelper;
 import dev.jaonoctus.easykeychain.ui.base.RecyclerFragment;
 import dev.jaonoctus.easykeychain.ui.keyview.GenericViewModel;
 import dev.jaonoctus.easykeychain.ui.keyview.ViewKeyActivity;
+import dev.jaonoctus.easykeychain.ui.util.ClipboardChecker;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
 import dev.jaonoctus.easykeychain.ui.util.Notify.Style;
+import dev.jaonoctus.easykeychain.ui.util.WindowFocusObserver;
 import dev.jaonoctus.easykeychain.util.FabContainer;
 import dev.jaonoctus.easykeychain.util.Preferences;
 import timber.log.Timber;
@@ -88,6 +90,9 @@ public class KeyListFragment extends RecyclerFragment<FlexibleAdapter<FlexibleKe
     static final int REQUEST_ACTION = 1;
     private static final int REQUEST_DELETE = 2;
     private static final int REQUEST_VIEW_KEY = 3;
+
+    // static, so that a clip is not offered again when the user comes back to this screen
+    private static final ClipboardChecker clipboardChecker = new ClipboardChecker();
 
     private ActionMode mActionMode = null;
 
@@ -191,6 +196,7 @@ public class KeyListFragment extends RecyclerFragment<FlexibleAdapter<FlexibleKe
         FloatingActionButton fabQrCode = view.findViewById(R.id.fab_add_qr_code);
         FloatingActionButton fabCloud = view.findViewById(R.id.fab_add_cloud);
         FloatingActionButton fabFile = view.findViewById(R.id.fab_add_file);
+        FloatingActionButton fabClipboard = view.findViewById(R.id.fab_add_clipboard);
 
         fabQrCode.setOnClickListener(v -> {
             mFab.collapse();
@@ -203,6 +209,10 @@ public class KeyListFragment extends RecyclerFragment<FlexibleAdapter<FlexibleKe
         fabFile.setOnClickListener(v -> {
             mFab.collapse();
             importFile();
+        });
+        fabClipboard.setOnClickListener(v -> {
+            mFab.collapse();
+            importFromClipboard();
         });
 
         fastScroller = view.findViewById(R.id.fast_scroller);
@@ -310,51 +320,49 @@ public class KeyListFragment extends RecyclerFragment<FlexibleAdapter<FlexibleKe
     }
 
     @Override
-    public void onStart() {
-        super.onStart();
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-        checkClipboardForPublicKeyMaterial();
+        WindowFocusObserver.observe(this, this::checkClipboard);
     }
 
-    private void checkClipboardForPublicKeyMaterial() {
-        CharSequence clipboardText = ClipboardReflection.getClipboardText(getActivity());
+    private void checkClipboard() {
+        String clipboardText = clipboardChecker.getNewClipboardText(requireContext());
+        if (clipboardText == null) {
+            return;
+        }
 
-        new AsyncTask<Void, Void, Boolean>() {
+        new AsyncTask<Void, Void, Runnable>() {
             @Override
-            protected Boolean doInBackground(Void... voids) {
-                if (clipboardText == null) {
-                    return false;
+            protected Runnable doInBackground(Void... voids) {
+                String keyBlocks = ClipboardChecker.getReadableKeyBlocks(clipboardText);
+                if (keyBlocks != null) {
+                    return () -> showClipboardSnackbar(R.string.snack_keylist_clipboard_title,
+                            R.string.snack_keylist_clipboard_action, () -> importKeyBlocks(keyBlocks));
                 }
-
-                // see if it looks like a pgp thing
-                String publicKeyContent = PgpHelper.getPgpPublicKeyContent(clipboardText);
-
-                return publicKeyContent != null;
+                if (PgpHelper.containsPgpMessage(clipboardText)) {
+                    return () -> showClipboardSnackbar(R.string.snack_keylist_clipboard_message_title,
+                            R.string.title_decrypt, () -> decryptMessage(clipboardText));
+                }
+                return null;
             }
 
             @Override
-            protected void onPostExecute(Boolean clipboardDataFound) {
-                super.onPostExecute(clipboardDataFound);
-
-                if (clipboardDataFound) {
-                    showClipboardDataSnackbar();
+            protected void onPostExecute(Runnable showSnackbar) {
+                if (showSnackbar != null) {
+                    showSnackbar.run();
                 }
             }
         }.execute();
     }
 
-    private void showClipboardDataSnackbar() {
+    private void showClipboardSnackbar(int titleResId, int actionResId, Notify.ActionListener action) {
         Activity activity = getActivity();
         if (activity == null) {
             return;
         }
 
-        Notify.create(activity, R.string.snack_keylist_clipboard_title, Notify.LENGTH_INDEFINITE, Style.OK,
-                () -> {
-                    Intent intentImportExisting = new Intent(getActivity(), ImportKeysActivity.class);
-                    intentImportExisting.setAction(ImportKeysActivity.ACTION_IMPORT_KEY_FROM_CLIPBOARD);
-                    startActivity(intentImportExisting);
-                }, R.string.snack_keylist_clipboard_action).show(this);
+        Notify.create(activity, titleResId, Notify.LENGTH_INDEFINITE, Style.OK, action, actionResId).show(this);
     }
 
     private void startSearchForQuery() {
@@ -549,6 +557,27 @@ public class KeyListFragment extends RecyclerFragment<FlexibleAdapter<FlexibleKe
         Intent intentImportExisting = new Intent(getActivity(), ImportKeysActivity.class);
         intentImportExisting.setAction(ImportKeysActivity.ACTION_IMPORT_KEY_FROM_FILE_AND_RETURN);
         startActivityForResult(intentImportExisting, REQUEST_ACTION);
+    }
+
+    private void importFromClipboard() {
+        String keyBlocks = ClipboardChecker.getKeyBlocksOrNotify(requireActivity());
+        if (keyBlocks != null) {
+            importKeyBlocks(keyBlocks);
+        }
+    }
+
+    private void importKeyBlocks(String keyBlocks) {
+        Intent intent = new Intent(getActivity(), ImportKeysActivity.class);
+        intent.setAction(ImportKeysActivity.ACTION_IMPORT_KEY_FROM_CLIPBOARD);
+        intent.putExtra(ImportKeysActivity.EXTRA_KEY_BYTES, keyBlocks.getBytes());
+        startActivity(intent);
+    }
+
+    private void decryptMessage(String message) {
+        Intent intent = new Intent(getActivity(), DecryptActivity.class);
+        intent.setAction(DecryptActivity.ACTION_DECRYPT_FROM_CLIPBOARD);
+        intent.putExtra(DecryptActivity.EXTRA_CLIPDATA, ClipData.newPlainText(Constants.CLIPBOARD_LABEL, message));
+        startActivity(intent);
     }
 
     private void createKey() {

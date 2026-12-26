@@ -40,6 +40,7 @@ import dev.jaonoctus.easykeychain.pgp.PgpHelper;
 import dev.jaonoctus.easykeychain.ui.util.Notify;
 import dev.jaonoctus.easykeychain.ui.util.Notify.Style;
 import dev.jaonoctus.easykeychain.ui.util.SubtleAttentionSeeker;
+import dev.jaonoctus.easykeychain.ui.util.WindowFocusObserver;
 import dev.jaonoctus.easykeychain.util.FileHelper;
 import timber.log.Timber;
 
@@ -130,10 +131,10 @@ public class EncryptDecryptFragment extends Fragment {
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-        checkClipboardForEncryptedText();
+        WindowFocusObserver.observe(this, this::checkClipboardForEncryptedText);
     }
 
     private void checkClipboardForEncryptedText() {

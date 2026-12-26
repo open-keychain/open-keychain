@@ -72,8 +72,13 @@ logged and not sent anywhere. Turning the option off stops this.
 
 ## Clipboard
 
-The app reads the clipboard when you use a clipboard feature, and when its
-encrypt/decrypt screen opens, to point out a PGP message that is in it.
+The app reads the clipboard when you use a clipboard feature. It also reads it
+when you open or return to one of these screens:
+
+- **Key list:** to offer to import a key or decrypt a PGP message that is in it.
+- **Import from file:** to offer to import a key that is in it.
+- **Encrypt/decrypt:** to point out a PGP message that is in it.
+
 Clipboard contents are not stored or sent.
 
 ## Other apps

@@ -1,6 +1,8 @@
 package dev.jaonoctus.easykeychain.shadows;
 
 
+import android.content.Context;
+
 import androidx.work.WorkManager;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
@@ -13,6 +15,11 @@ public class ShadowWorkManager {
 
     @Implementation
     public static WorkManager getInstance() {
+        return mock(WorkManager.class);
+    }
+
+    @Implementation
+    public static WorkManager getInstance(Context context) {
         return mock(WorkManager.class);
     }
 

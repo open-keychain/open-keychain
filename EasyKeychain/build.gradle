@@ -129,6 +129,9 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    // tests that open a screen need layouts, strings and themes
+    testOptions.unitTests.includeAndroidResources = true
+
     testOptions.unitTests.all {
         // log results of tests to console, useful for travis
         testLogging {
