@@ -13,7 +13,7 @@ dependencies {
     implementation 'androidx.annotation:annotation:1.7.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.sqlite:sqlite-framework:2.4.0'
-    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'com.google.android.material:material:1.14.0'
 
     // JCenter etc.
     implementation 'com.journeyapps:zxing-android-embedded:3.6.0'
@@ -139,6 +139,7 @@ android {
     buildTypes {
         release {
             minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                           'proguard-rules-base.pro',
                           'proguard-rules-bouncycastle.pro',

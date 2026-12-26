@@ -33,7 +33,8 @@ import dev.jaonoctus.easykeychain.R;
  * <li>a strip in the dark primary color is drawn behind the status bar, whose icons are white.
  * </ul>
  * Layouts that handle window insets on their own (the navigation drawer of the main screen) are
- * not padded a second time.
+ * not padded a second time at the top and bottom. They are padded at the sides, where the
+ * navigation buttons are in landscape: the collapsing toolbar of the key screen ignores those.
  */
 public class EdgeToEdgeHelper implements Application.ActivityLifecycleCallbacks {
     public static void register(Application application) {
@@ -54,14 +55,17 @@ public class EdgeToEdgeHelper implements Application.ActivityLifecycleCallbacks 
             return;
         }
 
-        if (!handlesInsetsItself(content)) {
-            ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
-                Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
-                        | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return WindowInsetsCompat.CONSUMED;
-            });
-        }
+        boolean handlesInsetsItself = handlesInsetsItself(content);
+        ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            if (handlesInsetsItself) {
+                view.setPadding(bars.left, 0, bars.right, 0);
+                return insets.inset(bars.left, 0, bars.right, 0);
+            }
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         if (isOpaqueFullWindow(activity)) {
             StatusBarStripDrawable strip = new StatusBarStripDrawable(resolveStatusBarColor(activity));

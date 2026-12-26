@@ -19,6 +19,10 @@ package dev.jaonoctus.easykeychain.ui.util;
 
 import android.app.Activity;
 import androidx.annotation.CheckResult;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OneShotPreDrawListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,7 +104,7 @@ public class Notify {
         return new Showable() {
             @Override
             public void show() {
-                SnackbarManager.show(snackbar, activity);
+                activity.runOnUiThread(() -> showAboveSystemBars(snackbar, activity));
             }
 
             @Override
@@ -134,6 +138,46 @@ public class Notify {
                 show();
             }
         };
+    }
+
+    /**
+     * Shows the snackbar in the content view of the activity, clear of the system bars and the
+     * keyboard. EdgeToEdgeHelper pads the content view, except for layouts that handle window
+     * insets on their own. There, the content view reaches behind the navigation bar.
+     */
+    private static void showAboveSystemBars(Snackbar snackbar, Activity activity) {
+        View content = activity.findViewById(android.R.id.content);
+        if (content == null) {
+            SnackbarManager.show(snackbar, activity);
+        } else if (content.isLaidOut()) {
+            applySystemBarMargins(snackbar, content);
+            SnackbarManager.show(snackbar, activity);
+        } else {
+            // called from onCreate(), sizes and insets are not known yet
+            OneShotPreDrawListener.add(content, () -> {
+                applySystemBarMargins(snackbar, content);
+                SnackbarManager.show(snackbar, activity);
+            });
+        }
+    }
+
+    private static void applySystemBarMargins(Snackbar snackbar, View content) {
+        WindowInsetsCompat windowInsets = ViewCompat.getRootWindowInsets(content);
+        if (windowInsets == null) {
+            return;
+        }
+        Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+
+        // only the part of the bars that covers the content area, which is nothing if it is padded
+        View root = content.getRootView();
+        int[] location = new int[2];
+        content.getLocationInWindow(location);
+        int left = location[0] + content.getPaddingLeft();
+        int right = root.getWidth() - (location[0] + content.getWidth() - content.getPaddingRight());
+        int bottom = root.getHeight() - (location[1] + content.getHeight() - content.getPaddingBottom());
+        snackbar.margin(Math.max(0, bars.left - left), 0,
+                Math.max(0, bars.right - right), Math.max(0, bars.bottom - bottom));
     }
 
     @CheckResult
