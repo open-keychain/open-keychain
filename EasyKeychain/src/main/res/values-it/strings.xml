@@ -92,7 +92,6 @@
   <string name="menu_manage_keys">Gestisci mie chiavi</string>
   <string name="menu_search">Cerca</string>
   <string name="menu_open">Apri</string>
-  <string name="menu_read_clipboard">Leggi dagli appunti</string>
   <string name="menu_encrypt_to">Codifica su...</string>
   <string name="menu_update_all_keys">Aggiorna tutte le chiavi</string>
   <string name="menu_certify_fingerprint">Conferma con impronta digitale</string>

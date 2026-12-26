@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Quản lý khóa của tôi</string>
   <string name="menu_search">Tìm kiếm</string>
   <string name="menu_open">Mở</string>
-  <string name="menu_read_clipboard">Đọc từ Clipboard</string>
   <string name="menu_encrypt_to">Mã hóa vào…</string>
   <string name="menu_update_all_keys">Cập nhật tất cả khóa</string>
   <string name="menu_certify_fingerprint">Xác nhận bằng mã nhận dạng</string>

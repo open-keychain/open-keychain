@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Gestionează cheile mele</string>
   <string name="menu_search">Caută</string>
   <string name="menu_open">Deschide</string>
-  <string name="menu_read_clipboard">Citește din clipboard</string>
   <string name="menu_encrypt_to">Criptează către...</string>
   <string name="menu_update_all_keys">Actualizează toate cheile</string>
   <string name="menu_certify_fingerprint">Confirmă cu amprenta digitală</string>

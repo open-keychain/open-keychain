@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Zarządzaj kluczami</string>
   <string name="menu_search">Szukaj</string>
   <string name="menu_open">Otwórz</string>
-  <string name="menu_read_clipboard">Odczytaj ze schowka</string>
   <string name="menu_encrypt_to">Zaszyfruj do...</string>
   <string name="menu_update_all_keys">Zaktualizuj wszystkie klucze</string>
   <string name="menu_certify_fingerprint">Potwierdź odciskiem klucza</string>

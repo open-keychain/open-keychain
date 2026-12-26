@@ -88,7 +88,6 @@
   <string name="menu_manage_keys">Hallitse avaimiani</string>
   <string name="menu_search">Etsi</string>
   <string name="menu_open">Avaa</string>
-  <string name="menu_read_clipboard">Lue leikepöydältä</string>
   <string name="menu_encrypt_to">Salaa...</string>
   <string name="menu_update_all_keys">Päivitä kaikki avaimet</string>
   <string name="menu_change_password">Vaihda salasana</string>

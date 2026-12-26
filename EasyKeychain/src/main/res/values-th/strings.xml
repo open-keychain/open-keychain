@@ -94,7 +94,6 @@
   <string name="menu_manage_keys">จัดการกุญแจของฉัน</string>
   <string name="menu_search">ค้นหา</string>
   <string name="menu_open">เปิด</string>
-  <string name="menu_read_clipboard">อ่านจากคลิปบอร์ด</string>
   <string name="menu_encrypt_to">เข้ารหัสลับไปยัง...</string>
   <string name="menu_update_all_keys">ปรับปรุงกุญแจทั้งหมด</string>
   <string name="menu_certify_fingerprint">ยืนยันด้วยลายนิ้วมือ</string>

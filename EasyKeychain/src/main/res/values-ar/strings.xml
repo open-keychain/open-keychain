@@ -87,7 +87,6 @@
   <string name="menu_manage_keys">إدارة المفاتيح الخاصة بي</string>
   <string name="menu_search">بحث</string>
   <string name="menu_open">مفتوح</string>
-  <string name="menu_read_clipboard">القراءة من الحافظة</string>
   <string name="menu_update_all_keys">تحديث كل المفاتيح</string>
   <string name="menu_certify_fingerprint">التأكيد ببصمة</string>
   <string name="menu_share_log">مشاركة السجل</string>

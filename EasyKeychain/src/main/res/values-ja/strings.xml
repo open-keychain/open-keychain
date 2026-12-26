@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">自分の鍵を管理</string>
   <string name="menu_search">検索</string>
   <string name="menu_open">開く</string>
-  <string name="menu_read_clipboard">クリップボードから読み取り</string>
   <string name="menu_encrypt_to">暗号化…</string>
   <string name="menu_update_all_keys">すべての鍵を更新</string>
   <string name="menu_certify_fingerprint">フィンガープリントで検証</string>

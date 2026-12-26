@@ -96,7 +96,6 @@
     <string name="menu_manage_keys">管理我的密钥</string>
   <string name="menu_search">搜索</string>
   <string name="menu_open">打开</string>
-  <string name="menu_read_clipboard">从剪贴板读取</string>
     <string name="menu_encrypt_to">加密到…</string>
     <string name="menu_update_all_keys">更新所有密钥</string>
   <string name="menu_certify_fingerprint">通过指纹确认</string>

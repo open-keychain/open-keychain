@@ -95,7 +95,6 @@
   <string name="menu_manage_keys">Saját kulcsok kezelése</string>
   <string name="menu_search">Keresés</string>
   <string name="menu_open">Megnyitás</string>
-  <string name="menu_read_clipboard">Beolvasás a vágólapról</string>
   <string name="menu_encrypt_to">Titkosítás neki…</string>
   <string name="menu_update_all_keys">Összes kulcs frissítése</string>
   <string name="menu_certify_fingerprint">Megerősítés ujjlenyomattal</string>

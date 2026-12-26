@@ -91,7 +91,6 @@
   <string name="menu_manage_keys">Управљај мојим кључевима</string>
   <string name="menu_search">Претрага</string>
   <string name="menu_open">Otvori</string>
-  <string name="menu_read_clipboard">Учитај са клипборда</string>
   <string name="menu_encrypt_to">Шифруј у…</string>
   <string name="menu_update_all_keys">Ажурирај све кључеве</string>
   <string name="menu_certify_fingerprint">Потврди помоћу отиска</string>

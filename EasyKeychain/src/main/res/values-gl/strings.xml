@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Xestionar as miñas chaves</string>
   <string name="menu_search">Buscar</string>
   <string name="menu_open">Abrir</string>
-  <string name="menu_read_clipboard">Ler desde o portapapeis</string>
   <string name="menu_encrypt_to">Cifrar a...</string>
   <string name="menu_update_all_keys">Actualizar todas as chaves</string>
   <string name="menu_certify_fingerprint">Confirmar con impresión dixital</string>

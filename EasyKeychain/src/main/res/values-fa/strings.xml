@@ -78,7 +78,6 @@
   <string name="menu_manage_keys">مدیریت کلیدهای من</string>
   <string name="menu_search">جستجو</string>
   <string name="menu_open">بازکردن</string>
-  <string name="menu_read_clipboard">خواندن از متن کپی‌شده</string>
   <string name="menu_encrypt_to">رمزگذاری به...</string>
   <string name="menu_update_all_keys">آپدیت همهٔ کلیدها</string>
   <string name="menu_change_password">تغییر رمز عبور</string>

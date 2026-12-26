@@ -94,7 +94,6 @@
   <string name="menu_manage_keys">Gestiona les meves claus</string>
   <string name="menu_search">Cerca</string>
   <string name="menu_open">Obre</string>
-  <string name="menu_read_clipboard">Llegeix des del porta-retalls</string>
   <string name="menu_encrypt_to">Xifra cap a...</string>
   <string name="menu_update_all_keys">Actualitza totes les claus</string>
   <string name="menu_certify_fingerprint">Confirma amb l\'empremta digital</string>

@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Hantera mina nycklar</string>
   <string name="menu_search">Sök</string>
   <string name="menu_open">Öppen</string>
-  <string name="menu_read_clipboard">Läs från urklipp</string>
   <string name="menu_encrypt_to">Kryptera till…</string>
   <string name="menu_update_all_keys">Uppdatera alla nycklar</string>
   <string name="menu_certify_fingerprint">Bekräfta med fingeravtryck</string>

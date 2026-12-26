@@ -94,7 +94,6 @@
   <string name="menu_manage_keys">મારી ચાવીઓનું સંચાલન કરો</string>
   <string name="menu_search">શોધ</string>
   <string name="menu_open">ખોલો</string>
-  <string name="menu_read_clipboard">કલીપબોર્ડ પરથી વાંચો</string>
   <string name="menu_encrypt_to">... પર એનક્રિપ્ટ કરો</string>
   <string name="menu_update_all_keys">બધી ચાવીઓઅપડેટ કરો </string>
   <string name="menu_certify_fingerprint">ફિંગરપ્રિન્ટ વળે ખાતરી કરો</string>

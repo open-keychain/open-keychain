@@ -95,7 +95,6 @@
   <string name="menu_manage_keys">Spravovat klíče</string>
   <string name="menu_search">Hledat</string>
   <string name="menu_open">Otevřít</string>
-  <string name="menu_read_clipboard">Načíst ze schránky</string>
   <string name="menu_encrypt_to">Zašifrovat do...</string>
   <string name="menu_update_all_keys">Aktualizovat všechny klíče</string>
   <string name="menu_certify_fingerprint">Ověřit pomocí otisku prstu</string>

@@ -93,7 +93,6 @@
   <string name="menu_manage_keys">Behandle mine nøkler</string>
   <string name="menu_search">Søk</string>
   <string name="menu_open">Åpne</string>
-  <string name="menu_read_clipboard">Les fra utklippstavle</string>
   <string name="menu_encrypt_to">Krypter til…</string>
   <string name="menu_update_all_keys">Oppdater alle nøkler</string>
   <string name="menu_certify_fingerprint">Bekreft med fingeravtrykk</string>

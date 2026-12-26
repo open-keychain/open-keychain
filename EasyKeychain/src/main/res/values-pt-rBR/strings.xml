@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Gerenciar minhas chaves</string>
   <string name="menu_search">Buscar</string>
   <string name="menu_open">Abrir</string>
-  <string name="menu_read_clipboard">Ler da área de transferência</string>
   <string name="menu_encrypt_to">Encriptar para...</string>
   <string name="menu_update_all_keys">Atualizar todas as chaves</string>
   <string name="menu_certify_fingerprint">Confirmar com impressão digital</string>

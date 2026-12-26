@@ -93,7 +93,6 @@
   <string name="menu_manage_keys">내 키 관리</string>
   <string name="menu_search">검색</string>
   <string name="menu_open">열기</string>
-  <string name="menu_read_clipboard">클립보드에서 읽기</string>
   <string name="menu_encrypt_to">다음으로 암호화</string>
   <string name="menu_update_all_keys">모든 키 업데이트</string>
   <string name="menu_certify_fingerprint">지문으로 확인</string>

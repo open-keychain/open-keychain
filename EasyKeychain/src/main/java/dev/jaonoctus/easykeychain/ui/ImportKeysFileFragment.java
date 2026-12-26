@@ -112,19 +112,9 @@ public class ImportKeysFileFragment extends Fragment {
             // or gpg types!
             FileHelper.openDocument(ImportKeysFileFragment.this, "*/*", false, REQUEST_CODE_FILE);
             return true;
-        } else if (itemId == R.id.menu_import_keys_file_paste) {
-            importFromClipboard();
-            return true;
         }
 
         return super.onOptionsItemSelected(item);
-    }
-
-    private void importFromClipboard() {
-        String keyBlocks = ClipboardChecker.getKeyBlocksOrNotify(mActivity);
-        if (keyBlocks != null) {
-            loadKeyBlocks(keyBlocks);
-        }
     }
 
     private void loadKeyBlocks(String keyBlocks) {

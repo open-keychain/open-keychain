@@ -94,7 +94,6 @@
   <string name="menu_manage_keys">Administrar mis claves</string>
   <string name="menu_search">Buscar</string>
   <string name="menu_open">Abrir</string>
-  <string name="menu_read_clipboard">Leer desde el portapapeles</string>
   <string name="menu_encrypt_to">Cifrar a...</string>
   <string name="menu_update_all_keys">Subir todas las claves</string>
   <string name="menu_certify_fingerprint">Confirmar con huella digital</string>

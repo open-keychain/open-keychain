@@ -106,7 +106,6 @@
     <string name="menu_manage_keys">"Manage my keys"</string>
     <string name="menu_search">"Search"</string>
     <string name="menu_open">"Open"</string>
-    <string name="menu_read_clipboard">"Read from clipboard"</string>
     <string name="menu_encrypt_to">"Encrypt to…"</string>
     <string name="menu_update_all_keys">"Update all keys"</string>
     <string name="menu_certify_fingerprint">"Confirm with fingerprint"</string>

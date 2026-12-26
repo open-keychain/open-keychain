@@ -96,7 +96,6 @@
   <string name="menu_manage_keys">Управление ключами</string>
   <string name="menu_search">Поиск</string>
   <string name="menu_open">Открыть</string>
-  <string name="menu_read_clipboard">Прочитать из буфера обмена</string>
   <string name="menu_encrypt_to">Зашифровать....</string>
   <string name="menu_update_all_keys">Обновить все ключи</string>
   <string name="menu_certify_fingerprint">Подтверждение отпечатком</string>

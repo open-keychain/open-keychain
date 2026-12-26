@@ -95,7 +95,6 @@
   <string name="menu_manage_keys">Mijn sleutels beheren</string>
   <string name="menu_search">Zoeken</string>
   <string name="menu_open">Openen</string>
-  <string name="menu_read_clipboard">Lezen van klembord</string>
   <string name="menu_encrypt_to">Versleutelen naar…</string>
   <string name="menu_update_all_keys">Alle sleutels bijwerken</string>
   <string name="menu_certify_fingerprint">Bevestigen met vingerafdruk</string>

@@ -93,7 +93,6 @@
   <string name="menu_manage_keys">Kudeatu nire giltzak</string>
   <string name="menu_search">Bilatu</string>
   <string name="menu_open">Ireki</string>
-  <string name="menu_read_clipboard">Irakurri gakotik</string>
   <string name="menu_encrypt_to">Enkriptatu hona...</string>
   <string name="menu_update_all_keys">Eguneratu giltza guztiak</string>
   <string name="menu_certify_fingerprint">Baieztatu hatz-aztarnarekin</string>
